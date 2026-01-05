@@ -1,0 +1,1750 @@
+%!TEX root = main.tex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{graphicx}  
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{array} 
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{titlesec}
+\setlength{\headheight}{15pt}
+\setcounter{secnumdepth}{4}
+\renewcommand{\baselinestretch}{1.3}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1cm}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+\titleformat{\subsubsubsection}[block]
+  {\normalfont\normalsize}
+  {\thesubsubsubsection}
+  {1em}
+  {}
+\titlespacing*{\subsubsubsection}{0pt}{1.25ex plus 1ex minus .2ex}{1ex plus .2ex}
+\newcommand{\nosubsubsubsection}[1]{\subsubsubsection*{#1}}
+\renewcommand{\arraystretch}{1.5}
+
+\geometry{a4paper, left=1cm, right=1cm, top=2cm, bottom=2cm}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\setlist[itemize]{leftmargin=*, noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt}
+\begin{document}
+\pagestyle{fancy}
+\fancyhead[L]{\textit{\fontsize{11pt}{13pt}\selectfont Systems Analysis and Design - IT3120E}}
+\fancyhead[R]{\textit{\fontsize{11pt}{13pt}\selectfont Lecturer: Nguyễn Đức Anh}}
+\begin{titlepage}
+\begin{tikzpicture}[overlay,remember picture]
+\draw [line width = 3pt]
+    ($ (current page.north west) + (1cm, -1cm) $)
+    rectangle
+    ($ (current page.south east) + (-1cm, 1cm) $);
+\draw [line width = 0.5pt]
+    ($ (current page.north west) + (1cm, -1cm) $)
+    rectangle
+    ($ (current page.south east) + (-1cm, 1cm) $); 
+\end{tikzpicture}
+%Trường, viện đào tạo
+\begin{center}
+\fontsize{14pt}{10pt}\textbf{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY} \\
+\vspace{20pt}
+\fontsize{14pt}{30pt}\textbf{SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY}
+\vspace{30pt}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=7cm,height=3cm]{images/LogoSOICT.png}
+\end{figure}
+\vspace{15pt}
+\textbf{\fontsize{25pt}{10pt}\selectfont SYSTEM ANALYSIS AND DESIGN}\\[15pt]
+\vspace{15pt}
+\textbf{\fontsize{20pt}{10pt}\selectfont CAPSTONE PROJECT. E-COMMERCE SYSTEM}\\[45pt]
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l l}
+    \textbf{\fontsize{14pt}{0pt}\selectfont Student}    & \textit{\fontsize{14pt}{15pt}\selectfont Nguyễn Trần Nghĩa} & {\fontsize{14pt}{15pt}\selectfont 20225452} \vspace{5pt}\\ 
+    &\textit{\fontsize{14pt}{15pt}\selectfont Đàm Quang Đức } & {\fontsize{14pt}{15pt}\selectfont 20225483} \vspace{5pt}\\
+    &\textit{\fontsize{14pt}{15pt}\selectfont Lại Trí Dũng } & {\fontsize{14pt}{15pt}\selectfont 20225486} \vspace{5pt}\\
+    &\textit{\fontsize{14pt}{15pt}\selectfont Phạm Trần Tuấn Khang } & {\fontsize{14pt}{15pt}\selectfont 20225503} \vspace{5pt}\\
+    &\textit{\fontsize{14pt}{15pt}\selectfont Đinh Văn Kiên } & {\fontsize{14pt}{15pt}\selectfont 20225505} \vspace{5pt}\\
+    &\textit{\fontsize{14pt}{15pt}\selectfont Nguyễn Trọng Tâm } & {\fontsize{14pt}{15pt}\selectfont 20225527} \vspace{5pt} \vspace{20pt}\\
+    \textbf{\fontsize{14pt}{0pt}\selectfont Group:} & \textit{\fontsize{14pt}{15pt}\selectfont X} \vspace{20pt} & \\
+    \textbf{\fontsize{14pt}{0pt}\selectfont Class:} & \textit{\fontsize{14pt}{15pt}\selectfont X} \vspace{20pt} & \\
+    \textbf{\fontsize{14pt}{0pt}\selectfont Lecturer:} & \textit{\fontsize{14pt}{15pt}\selectfont Nguyễn Đức Anh} & 
+    \end{tabular}
+\end{table}
+\vspace{60pt}
+\fontsize{14pt}{0pt}\selectfont Hanoi, 2025
+\end{center}
+\end{titlepage}
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+\section{Introduction}
+
+\subsection{Problem Definition}
+In the contemporary digital era, consumer shopping behaviors are undergoing a significant paradigm shift from physical storefronts to online platforms. Traditional retail models are increasingly struggling to meet the escalating market demand for convenience, product diversity, and rapid service delivery.
+
+From an operational perspective, physical stores often rely on manual inventory management or fragmented software systems. This operational inefficiency frequently results in discrepancies such as inaccurate stock counts, order misplacements, and delays in updating new product collections.
+
+From the customer's perspective, physical shopping imposes considerable constraints regarding time and cost. Consumers often face challenges in comparing prices transparently, lack access to comprehensive product information, and are restricted by store operating hours. Furthermore, post-purchase processes, such as complaints and product returns, are often complex and lack standardization in traditional models, leading to a decrease in consumer trust. Consequently, there is a pressing need for a comprehensive e-commerce solution that automates business processes and optimizes the user experience.
+
+\subsection{Proposed Solution}
+To address the aforementioned challenges, our group proposes the development of an \textbf{"Electronic Sales System"}—a modern web-based platform designed to streamline shopping and sales management processes.
+
+The system acts as an end-to-end solution for both buyers and sellers, integrating the following core functionalities:
+
+\begin{itemize}
+    \item \textbf{Smart Shopping Experience:} Enables customers to search and filter products based on multiple criteria, view detailed specifications, and place orders via an intuitive shopping cart interface.
+    \item \textbf{Secure \& Flexible Payment:} Supports various payment methods while ensuring data integrity and transaction security.
+    \item \textbf{Transparent After-sales Process:} Systematizes the handling of complaints and returns, protecting consumer rights and assisting sellers in dispute resolution.
+    \item \textbf{Efficient Administration:} Provides a robust dashboard for sellers to manage product catalogs, track order statuses in real-time, and automate inventory updates.
+\end{itemize}
+
+By digitizing these workflows, the system aims to enhance operational efficiency for businesses while delivering a seamless shopping experience for end-users.
+
+\section{Planning}
+
+\subsection{Motivation}
+The exponential growth of e-commerce in Vietnam has fundamentally transformed the retail landscape. However, many existing systems remain either too fragmented or overly complex for small and medium-sized enterprises (SMEs).
+
+Our primary motivation is to develop a system that not only meets the academic requirements of the "System Analysis and Design" course but also holds practical applicability. This project serves as an opportunity for the team to apply \textbf{Object-Oriented Analysis and Design (OOAD)} principles to solve complex business problems, ranging from product discovery to payment processing and after-sales support.
+
+\subsection{Initial System Request}
+
+\subsubsection{Business Need}
+The core business need is to establish a digital platform capable of selling products directly to consumers 24/7. The system is required to automate critical stages: product browsing, ordering, payment processing, and complaint management. This automation will expand market reach beyond geographical limitations and reduce the overhead costs associated with physical stores.
+
+\subsubsection{Business Requirement}
+The system must fulfill the following key functional requirements:
+\begin{itemize}
+    \item \textbf{Catalog Management:} Display products with detailed attributes (images, prices, descriptions).
+    \item \textbf{Search \& Order:} Support keyword search, cart management, and checkout flows.
+    \item \textbf{Payment:} Process transaction information and generate invoices.
+    \item \textbf{After-sales:} Allow customers to submit return/complaint requests and track resolution progress.
+    \item \textbf{Administration:} Provide a dashboard for adding/editing/removing products and updating order statuses.
+\end{itemize}
+
+\subsubsection{Business Value}
+\begin{itemize}
+    \item \textbf{Tangible Value:} Increased revenue through online sales channels; reduced personnel costs for inventory/order management; minimization of stock discrepancies and loss.
+    \item \textbf{Intangible Value:} Enhanced brand recognition; increased customer satisfaction due to transparent processes; competitive advantage through technological adoption.
+\end{itemize}
+
+\subsubsection{Special Issues or Constraints}
+\begin{itemize}
+    \item \textbf{Security:} The system must rigorously protect customer personal data and payment information.
+    \item \textbf{Usability:} The user interface (UI) must be intuitive and accessible to non-technical users.
+    \item \textbf{Data Integrity:} Inventory quantities must be updated accurately and instantly upon order confirmation to prevent overselling.
+\end{itemize}
+
+\subsection{Feasibility analysis}
+
+\subsubsection{Technical Feasibility}
+The project is technically feasible as it utilizes the standard \textbf{MVC (Model-View-Controller)} architecture. The technology stack includes Java/C# for the backend, combined with a relational database (SQL Server/MySQL) and standard web technologies (HTML/CSS/JS). The development team consists of five IT students with a foundational understanding of OOAD and software development life cycles. While practical experience is developing, the risk is mitigated through academic guidance and extensive documentation availability.
+
+\subsubsection{Operational Feasibility}
+The system is designed with a focus on simplicity. Sellers require minimal training to utilize management functions effectively. Maintenance is streamlined due to a clear \textbf{Layered Architecture}, allowing for modular upgrades without disrupting the entire system.
+
+\subsubsection{Economic Feasibility}
+As an academic project, the primary investment is the time and intellectual effort of the team members. Development utilizes open-source or educational versions of tools (IDEs, DBMS, CASE Tools), resulting in negligible financial costs while offering high learning value.
+
+\subsubsection{Legal \& Regulatory Feasibility}
+The system complies with basic regulations regarding user data protection. The development process strictly adheres to intellectual property laws, ensuring no use of pirated software or unauthorized assets.
+
+\subsubsection{Market Feasibility}
+There is a high demand for efficient online shopping tools. While large platforms exist, there is a significant need for specialized, lightweight, and customizable systems for specific business niches that require better control over their brand identity and customer data.
+
+\subsection{Initial Project Plan}
+The team has opted for the \textbf{Agile/Scrum} methodology over the traditional Waterfall model. This approach allows for iterative development in Sprints, enabling the team to receive early feedback and adapt to changes, which is suitable for the learning-by-doing nature of this project.
+
+\subsubsection{Project scope estimation}
+\begin{itemize}
+    \item \textbf{Scope:} The project focuses on four primary Use Case groups: Viewing/Searching/Ordering, Payment, Complaints/Returns, and Product/Order Management.
+    \item \textbf{Timeline:} The development cycle is estimated to span 12--15 weeks (one semester), divided into phases: Inception, Analysis, Design, Implementation, and Testing.
+\end{itemize}
+
+\subsubsection{Staffing Plan}
+Roles and responsibilities are assigned based on the individual strengths of the team members:
+
+\begin{itemize}
+    \item \textbf{To Hung Anh (Team Leader - Architect):} Responsible for overall project coordination, system architecture analysis, interface design (UI/UX), and detailed analysis of the "View, Search, and Order" workflow.
+    \item \textbf{Nguyen Ngoc Thuong (Database Specialist):} Responsible for Database Architecture design (ERD, Schema) and ensuring data consistency within the ordering use cases.
+    \item \textbf{Le Huy Dũng (QA/Tester \& Analyst):} Focuses on the complex logic of "Complaints and Returns" and leads the testing process to ensure accurate dispute resolution.
+    \item \textbf{Le Nam Phong (Payment Integration):} Specializes in the analysis of the "Payment" use case and researching secure transaction processing flows.
+    \item \textbf{Tran Duc Thu (Backend/Admin Logic):} Responsible for analyzing and designing seller-side functions ("Order Management", "Product Management") and inventory logic.
+\end{itemize}
+
+\subsubsection{CASE Tool}
+To ensure efficient development and collaboration, the team utilizes industry-standard tools:
+\begin{itemize}
+    \item \textbf{UML Modeling:} StarUML/Visual Paradigm for Use-case, Class, and Sequence diagrams.
+    \item \textbf{Project Management:} Trello/Excel for task tracking and Sprint planning.
+    \item \textbf{Database Management:} MySQL/SQL Server for data storage and querying.
+    \item \textbf{Version Control:} GitHub for source code management and collaborative development.
+\end{itemize}
+\newpage
+
+\section{Analysis}
+
+
+\subsection{General Use case Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{3.1. General Usecase Diagram.png}
+\end{figure}
+
+
+\subsection{Use case Details}
+
+\subsubsection{Manage account's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{3.2.1. Manage account _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Sign Up}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC1.1 & \textbf{Use Case Name} & Sign Up \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Register a new user account} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User selects "Sign Up"} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• User does not have an account or is not logged in
+} \\ \hline
+
+\multirowcell{7}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Select "Sign Up" button/link \\ \cline{2-4}
+ & 2 & System & Display the registration form \\ \cline{2-4}
+ & 3 & User & Enter user details (username, password, email) and submit \\ \cline{2-4}
+ & 4 & System & Validate the input data (format, availability) \\ \cline{2-4}
+ & 5 & System & Create a new account in the database \\ \cline{2-4}
+ & 6 & System & Display success message and redirect to Log In page \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• A new account is created and stored in the system
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Log In}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC1.2 & \textbf{Use Case Name} & Log In \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Authenticate a user to access the system} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User selects "Log In"} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• User has a valid account and is currently logged out
+} \\ \hline
+
+\multirowcell{7}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Select "Log In" button/link \\ \cline{2-4}
+ & 2 & System & Display the login form \\ \cline{2-4}
+ & 3 & User & Enter credentials (username/email, password) and confirm \\ \cline{2-4}
+ & 4 & System & Verify credentials against the database \\ \cline{2-4}
+ & 5 & System & Generate session token and grant access \\ \cline{2-4}
+ & 6 & System & Redirect user to the homepage or dashboard \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• User is authenticated and has access to authorized features
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Manage Account}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC1.3 & \textbf{Use Case Name} & Manage Account \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{View and update user profile information} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User selects "My Account" or "Settings"} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• User is logged in
+} \\ \hline
+
+\multirowcell{7}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Select "Account Settings" \\ \cline{2-4}
+ & 2 & System & Display current user profile details \\ \cline{2-4}
+ & 3 & User & Modify information (e.g., change password, update address) and click "Save" \\ \cline{2-4}
+ & 4 & System & Validate the updated information \\ \cline{2-4}
+ & 5 & System & Update the user record in the database \\ \cline{2-4}
+ & 6 & System & Display confirmation message showing successful update \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• User profile information is updated in the system
+} \\ \hline
+
+\end{longtable}
+
+\subsubsection{View product's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.2. View product _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC2.1 & \textbf{Use Case Name} & View Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Customer, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Display detailed information about the selected product.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Customer arrives at the product detail page (from UC02).} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• A valid product has been chosen.
+} \\ \hline
+
+\multirowcell{4}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & System & Display product images, description, price, and specifications. \\ \cline{2-4}
+ & 2 & System & Show available configuration options (Size, Color, Material). \\ \cline{2-4}
+ & 3 & Customer & View and read the product information. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• Customer has viewed the details and can proceed to configure the product.
+} \\ \hline
+
+\end{longtable}
+
+
+\subsubsubsection{Use case: Search For Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC2.2 & \textbf{Use Case Name} & Search For Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Customer, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the customer to find specific products using keywords.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Customer clicks on the search bar.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• Customer is on the website/app homepage.
+} \\ \hline
+
+\multirowcell{4}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Customer & Enter product name or category into the search bar and submit. \\ \cline{2-4}
+ & 2 & System & Process the query and search the database. \\ \cline{2-4}
+ & 3 & System & Display a list of matching products with basic info (thumbnail, name, price). \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• A list of products matching the search criteria is displayed.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Choose Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC2.3 & \textbf{Use Case Name} & Choose Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Customer, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Select a specific item from a list (search results or category) to proceed.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Customer identifies a desired product in the list.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• A list of products is currently displayed (from UC2.2).
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Customer & Click on the specific product image or title. \\ \cline{2-4}
+ & 2 & System & Identify the selected Product ID. \\ \cline{2-4}
+ & 3 & System & Retrieve full product details from the database. \\ \cline{2-4}
+ & 4 & System & Redirect Customer to the Product Detail interface. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• The system is ready to display the product details.
+} \\ \hline
+
+\end{longtable}
+
+
+\subsubsubsection{Select Product Parameter}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC2.4 & \textbf{Use Case Name} & Select Product Parameter \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Customer, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Define specific attributes (variant) of the product before purchasing.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Customer decides to buy the product.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• Customer is viewing the product details (UC2.1).
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Customer & Select desired attributes (e.g., Color: Black, Size: L). \\ \cline{2-4}
+ & 2 & System & Check inventory for the specific variant selected. \\ \cline{2-4}
+ & 3 & System & Update price (if variant affects price) and stock availability status. \\ \cline{2-4}
+ & 4 & Customer & Confirm the selection. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• Specific product variant is selected and validated.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Add Product To Cart}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC2.5 & \textbf{Use Case Name} & Add Product To Cart \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Customer, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Add the configured product to the shopping cart.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Customer clicks the "Add Product To Cart" button.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• Product parameters have been selected (UC2.4).
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Customer & Click "Add Product To Cart". \\ \cline{2-4}
+ & 2 & System & Verify quantity and reserve stock temporarily. \\ \cline{2-4}
+ & 3 & System & Add the item to the Customer's cart session. \\ \cline{2-4}
+ & 4 & System & Show a success notification ("Item added to cart"). \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• The item is saved in the shopping cart; Customer can continue shopping or checkout.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsection{Place order's Use cases Details}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.3. Place order _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Cart}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC3.1 & \textbf{Use Case Name} & View Cart \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to review the list of selected products, quantities, and the provisional total cost before checking out.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks the "View Cart" button.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+• The user has accessed the system (and typically has added items to the cart).
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Click "View Cart" button \\ \cline{2-4}
+ & 2 & System & Retrieve Cart Data from Database \\ \cline{2-4}
+ & 3 & System & Calculate Provisional Total based on current items and prices \\ \cline{2-4}
+ & 4 & System & Display Cart Details to the user \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+• The cart details and total price are displayed on the screen.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Update Cart}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC3.2 & \textbf{Use Case Name} & Update Cart \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to modify the quantity of items or remove items from the shopping cart.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User changes the quantity or selects "Remove Item".} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+The user is currently viewing the cart (View Cart page).
+} \\ \hline
+
+\multirowcell{9}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Change Quantity or Remove Item from the list \\ \cline{2-4}
+ & 2 & System & Validate Stock Availability for the requested quantity \\ \cline{2-4}
+ & 3 & System & Update Cart in Database (if quantity is valid) \\ \cline{2-4}
+ & 4 & System & Recalculate Total Price \\ \cline{2-4}
+ & 5 & System & Display Updated Cart \\ \hline
+\textbf{Alternative Flow} & \multicolumn{3}{L{14.9cm}|}{
+If stock is unavailable or quantity is invalid:
+
+• 3a. System displays Error Message (Out of stock / Invalid quantity)
+
+• 3b. System reverts to Previous Quantity.} \\ \hline
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+The cart is updated with the new quantity and total price, or remains unchanged if an error occurs.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Confirm Order Placement}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC3.3 & \textbf{Use Case Name} & Confirm Order Placement \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Finalizes the purchase process, creates the order record, and clears the cart.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks the "Place Order" button.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+The user has reviewed the cart and provided necessary delivery information.
+} \\ \hline
+
+\multirowcell{8}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Click "Place Order" button \\ \cline{2-4}
+ & 2 & System & Validate Order Info (Address, Payment Method) \\ \cline{2-4}
+ & 3 & System & Create Order in Database (if info is valid) \\ \cline{2-4}
+ & 4 & System & Update Product Inventory \\ \cline{2-4}
+ & 5 & System & Clear User's Cart \\ \cline{2-4}
+ & 6 & System & Display Success Notification \\ \cline{2-4}
+ & 7 & System & Redirect to Order History page \\ \hline
+
+\textbf{Alternative Flow} & \multicolumn{3}{L{14.9cm}|}{
+If info is invalid:
+
+• 3a. System displays Error Message (Missing Info / Payment Failed)
+
+• 3b. User retries or updates information
+} \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+A new order is created, inventory is deducted, and the shopping cart is empty.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsection{Payment's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.4. Payment _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Select Payment Method}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC4.1 & \textbf{Use Case Name} & Select Payment Method \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to choose how they want to pay (COD, Credit Card, E-Wallet).} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks "Proceed to Checkout" from the Cart or "Pay Now" on an order.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+User has items in the cart or a pending order.
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Initiates the payment process. \\ \cline{2-4}
+ & 2 & System & Displays available payment methods (e.g., COD, VISA, MoMo). \\ \cline{2-4}
+ & 3 & User & Selects one preferred method. \\ \cline{2-4}
+ & 4 & System & Highlights the selection and updates the total fee (if applicable). \\ \cline{2-4}
+ & 5 & User & Confirms the selection. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Payment method is selected, ready to proceed to confirmation.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Confirm Payment}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC4.2 & \textbf{Use Case Name} & Confirm Payment \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System, Payment Gateway} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{User reviews the amount and finalizes the transaction.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks "Place Order" or "Pay" after selecting a method.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Payment method must be selected (UC4.1).
+} \\ \hline
+
+\multirowcell{8}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Reviews order summary and clicks "Confirm Payment". \\ \cline{2-4}
+ & 2 & System & If Online Payment: Redirects to Payment Gateway. \\ \cline{2-4}
+ & 3 & User & Enters payment details (Card info/OTP) on the gateway. \\ \cline{2-4}
+ & 4 & Payment Gateway & Validates and processes the transaction. \\ \cline{2-4}
+ & 5 & Payment Gateway & Returns success/failure status to System. \\ \cline{2-4}
+ & 6 & System & Records transaction and updates Order Status. \\ \cline{2-4}
+ & 7 & System & Displays "Payment Successful" message. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Transaction is completed, money is deducted (if online), and Order is placed.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Cancel Payment}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC4.3 & \textbf{Use Case Name} & Cancel Payment \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to abort the payment process before final confirmation.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks "Cancel" or "Back" during the checkout/payment screen.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+User is in the payment process (checkout screen or gateway).
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Decides not to proceed and clicks "Cancel". \\ \cline{2-4}
+ & 2 & System & Asks for confirmation "Are you sure you want to cancel?". \\ \cline{2-4}
+ & 3 & User & Confirms cancellation. \\ \cline{2-4}
+ & 4 & System & Aborts the transaction. \\ \cline{2-4}
+ & 5 & System & Redirects Customer back to the Cart or Order Details page. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Payment process is terminated, no money is deducted.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: View Invoice}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC4.4 & \textbf{Use Case Name} & View Invoice \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to view the digital invoice of a completed transaction.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks "View Invoice" after payment success or in Order History.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Order must be paid or placed successfully.
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Navigates to Order History and selects a paid order. \\ \cline{2-4}
+ & 2 & User & Clicks "View Invoice". \\ \cline{2-4}
+ & 3 & System & Retrieves transaction data. \\ \cline{2-4}
+ & 4 & System & Generates and displays the invoice (PDF/HTML view) containing Items, Tax, Total, and Payment Method. \\ \cline{2-4}
+ & 5 & User & Views or downloads the invoice. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Invoice details are displayed to the user.
+} \\ \hline
+\end{longtable}
+
+\subsubsection{Complaint's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.5. Complaint _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View/Track Order}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC5.1 & \textbf{Use Case Name} & View/Track Order \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to view detailed information, status, and history of a specific order.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks on a specific order in the "Order History" list.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+User is logged in and has placed at least one order.
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Accesses "Order History" and selects a specific order. \\ \cline{2-4}
+ & 2 & System & Retrieves order data from the database. \\ \cline{2-4}
+ & 3 & System & Displays order details: Products, Price, Shipping Status, and action buttons (Return/Complaint). \\ \cline{2-4}
+ & 4 & User & Views the information. \\ \cline{2-4}
+ & 5 & User & (Optional) Clicks "Request Return" or "Complaint" (Triggers other Use Cases). \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Order details are displayed to the user.
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: Return Order}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC5.2 & \textbf{Use Case Name} & Return Order \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to request a return for a purchased product and for the Seller to process it.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks the "Request Return" button on the Order Detail page.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Order status is "Delivered" and within the valid return period (e.g., 7 days).
+} \\ \hline
+
+\multirowcell{8}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Selects product(s) to return. \\ \cline{2-4}
+ & 2 & User & Inputs reason, uploads evidence (image/video), and submits request. \\ \cline{2-4}
+ & 3 & System & Validates return period and file format. If valid, saves the request. \\ \cline{2-4}
+ & 4 & System & Updates order status to "Return Requested" and notifies the Seller. \\ \cline{2-4}
+ & 5 & Seller & Receives notification and reviews the request details \& evidence. \\ \cline{2-4}
+ & 6 & Seller & Makes a decision (Approve or Reject). \\ \cline{2-4}
+ & 7 & System & Updates status and notifies the Customer of the result. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Order status is updated to "Returning" (if Approved) or "Return Rejected".
+} \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{Use case: File complaint}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC5.3 & \textbf{Use Case Name} & File Complaint \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{User, Admin, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the user to file a formal complaint to the Admin to resolve disputes.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{User clicks the "File Complaint" button.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+User has an order with issues or a rejected return request.
+} \\ \hline
+
+\multirowcell{8}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & User & Clicks "File Complaint", describes the issue, and uploads additional proof. \\ \cline{2-4}
+ & 2 & User & Submits the complaint. \\ \cline{2-4}
+ & 3 & System & Generates a Complaint Ticket and notifies the Admin. \\ \cline{2-4}
+ & 4 & Admin & Receives the ticket, reviews order history and evidence from both sides. \\ \cline{2-4}
+ & 5 & Admin & Makes a final decision (Uphold Complaint or Dismiss). \\ \cline{2-4}
+ & 6 & System & Executes the decision (Refund or Close Ticket). \\ \cline{2-4}
+ & 7 & System & Notifies both Customer and Seller of the outcome. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+The dispute is resolved by the Admin (Refunded or Complaint Closed).
+} \\ \hline
+
+\end{longtable}
+
+\subsubsection{Manage product's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.6. Manage product _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Search Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC6.1 & \textbf{Use Case Name} & Search Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to find specific products by keywords or filters.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller enters a keyword in the search bar or selects a filter criteria.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is logged in and is on the "Product Management" page.
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Enters product name/ID or selects category filter, then clicks "Search". \\ \cline{2-4}
+ & 2 & System & Scans the database for products matching the criteria. \\ \cline{2-4}
+ & 3 & System & Displays a list of products that match the search query. \\ \cline{2-4}
+ & 4 & Seller & Views the search results. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+A list of filtered products is displayed.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Add Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC6.2 & \textbf{Use Case Name} & Add Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to create and list a new product in the system.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller clicks on the "Add New Product" button.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is logged in and has permission to manage products.
+} \\ \hline
+
+\multirowcell{7}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Clicks the "Add New Product" button. \\ \cline{2-4}
+ & 2 & System & Displays the "Add Product" form. \\ \cline{2-4}
+ & 3 & Seller & Fills in product details (Name, Price, Description, Stock) and uploads images, then clicks "Save". \\ \cline{2-4}
+ & 4 & System & Validates the input data (checks for empty fields, invalid formats). \\ \cline{2-4}
+ & 5 & System & Saves the new product to the database. \\ \cline{2-4}
+ & 6 & System & Displays a success message and redirects to the product list. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+A new product is created and stored in the database.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: View Product Detail}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC6.3 & \textbf{Use Case Name} & View Product Detail \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to view full information of a specific product.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller clicks on a product item in the product list.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+The product list is displayed.
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Clicks on the name or image of a specific product. \\ \cline{2-4}
+ & 2 & System & Retrieves detailed information of the selected product from the database. \\ \cline{2-4}
+ & 3 & System & Displays the "Product Detail" page with full information (Images, Description, Statistics). \\ \cline{2-4}
+ & 4 & Seller & Views the details. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Full details of the selected product are displayed.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Delete Product}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC6.4 & \textbf{Use Case Name} & Delete Product \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to remove a product from the shop.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller clicks the "Delete" icon/button on a product.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is on the Product List or Product Detail page.
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Clicks the "Delete" button for a specific product. \\ \cline{2-4}
+ & 2 & System & Displays a confirmation popup ("Are you sure?"). \\ \cline{2-4}
+ & 3 & Seller & Clicks "Confirm" to proceed. \\ \cline{2-4}
+ & 4 & System & Marks the product as deleted in the database (or removes it physically). \\ \cline{2-4}
+ & 5 & System & Refreshes the list and displays a success message. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+The product is removed from the system/list.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Edit Product Information}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC6.5 & \textbf{Use Case Name} & Edit Product Information \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to update details of an existing product.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller clicks the "Edit" button on a product.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is logged in and the product exists.
+} \\ \hline
+
+\multirowcell{7}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Clicks the "Edit" button. \\ \cline{2-4}
+ & 2 & System & Displays the form pre-filled with the product's current information. \\ \cline{2-4}
+ & 3 & Seller & Modifies the necessary information (e.g., price, stock) and clicks "Update". \\ \cline{2-4}
+ & 4 & System & Validates the changes. \\ \cline{2-4}
+ & 5 & System & Updates the database with new values. \\ \cline{2-4}
+ & 6 & System & Shows a success notification and displays the updated info. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+The product information is updated in the database.
+} \\ \hline
+\end{longtable}
+
+
+\subsubsection{Manage order's Use cases Details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.2.7. Manage order _ Usecase Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Order List}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC7.1 & \textbf{Use Case Name} & View Order List \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to view a list of all orders placed by customers.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller selects the "Order Management" menu.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is logged in.
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Clicks on "Order Management". \\ \cline{2-4}
+ & 2 & System & Retrieves all orders associated with the Seller from the database. \\ \cline{2-4}
+ & 3 & System & Displays the list of orders with summary info (Order ID, Customer Name, Total, Status). \\ \cline{2-4}
+ & 4 & Seller & Views the list. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+A list of orders is displayed.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: Search Order}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC7.2 & \textbf{Use Case Name} & Search Order \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to find specific orders using keywords (Order ID, Customer Name).} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller enters a keyword in the search bar on the Order List page.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Seller is on the Order List page.
+} \\ \hline
+
+\multirowcell{6}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Enters search keywords (e.g., Order ID, Phone Number) and clicks "Search". \\ \cline{2-4}
+ & 2 & System & Validates the input format. \\ \cline{2-4}
+ & 3 & System & Filters the order list based on the keywords. \\ \cline{2-4}
+ & 4 & System & Displays the matching results. \\ \cline{2-4}
+ & 5 & Seller & Views the specific order(s). \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+The order list is filtered to show only matching records.
+} \\ \hline
+\end{longtable}
+
+\subsubsubsection{Use case: View Order Detail}
+\begin{longtable}{|C{3.2cm}|C{1cm}|L{2.8cm}|L{10.2cm}|}
+\hline
+\textbf{Use Case Code} & UC7.3 & \textbf{Use Case Name} & View Order Detail \\ \hline
+
+\textbf{Actor} & \multicolumn{3}{L{14.9cm}|}{Seller, System} \\ \hline
+\textbf{Usage} & \multicolumn{3}{L{14.9cm}|}{Allows the Seller to view full details of a specific order to process it.} \\ \hline
+\textbf{Activation Event} & \multicolumn{3}{L{14.9cm}|}{Seller clicks on a specific Order ID from the list.} \\ \hline
+
+\textbf{Preconditions} & \multicolumn{3}{L{14.9cm}|}{
+Order list is displayed.
+} \\ \hline
+
+\multirowcell{5}{\centering\textbf{Main Event Flow}}
+ & \textbf{Index} & \textbf{Done by} & \centering\textbf{Action} \tabularnewline \cline{2-4}
+ & 1 & Seller & Selects an order from the list. \\ \cline{2-4}
+ & 2 & System & Retrieves detailed data (Shipping Address, Product List, Payment Status). \\ \cline{2-4}
+ & 3 & System & Displays the "Order Detail" page. \\ \cline{2-4}
+ & 4 & System & Reviews the information to prepare for shipping or processing. \\ \hline
+
+\textbf{Postconditions} & \multicolumn{3}{L{14.9cm}|}{
+Full details of the order are displayed.
+} \\ \hline
+\end{longtable}
+\subsection{Activity Diagram}
+
+
+\subsubsection{Manage account's Use cases}
+
+\subsubsubsection{Use case: Sign Up}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.1.1. Manage account. Sign up _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Log In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.1.2. Manage account. Log in _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Manage Account}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.1.3. Manage account. Manage account _ Activity Diagram.png}
+\end{figure}
+
+
+\subsubsection{View product's Use cases}
+
+\subsubsubsection{Use case: View Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.2.1. View product. View product _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Search For Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.2.2. View product. Search product _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Choose Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.2.3. View product. Choose product _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Select Product Parameter}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.2.4. View product. Select product parameter _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Add Product To Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.2.5. View product. Add To Cart _ Activity Diagram.png}
+\end{figure}
+
+
+\subsubsection{Place order's Use cases}
+
+\subsubsubsection{Use case: View Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.3.1. Place order. View Cart _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Update Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.3.2. Place order. Update Cart _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Confirm Order Placement}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.3.3. Place order. Confirm order placement _ Activity Diagram.png}
+\end{figure}
+
+
+\subsubsection{Payment's Use cases}
+
+\subsubsubsection{Use case: Select Payment Method}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.4.1. Payment. Select payment method _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Confirm Payment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.4.2. Payment. Confirm payment _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Cancel Payment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.4.3. Payment. Cancel payment _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Invoice}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.4.4. Payment. View invoice _ Activity Diagram.png}
+\end{figure}
+
+\subsubsection{Complaint's Use cases}
+
+\subsubsubsection{Use case: View/ Tracking Order}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.5.1. Complaint. ViewrTrack order _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: Request Return}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.5.2. Complaint. Request return _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: File Complaint}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.5.3. Complaint. File complaint _ Activity Diagram.png}
+\end{figure}
+
+
+\subsubsection{Manage product's Use cases}
+
+\subsubsubsection{Use case: Search product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.6.1 Search product.png}
+\end{figure}
+
+\subsubsubsection{Use case: Add product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.6.2 Add product.png}
+\end{figure}
+
+\subsubsubsection{Use case: See product details}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.6.3 View product detail.png}
+\end{figure}
+
+\subsubsubsection{Use case: Delete product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.6.4 Delete product.png}
+\end{figure}
+
+\subsubsubsection{Use case: Edit product information}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.6.5 Edit product information.png}
+\end{figure}
+
+
+\subsubsection{Manage order's Use cases}
+
+\subsubsubsection{Use case: Search Order}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.7.1. Manage order. Search order _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Order List}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.7.2. Manage order. View order list _ Activity Diagram.png}
+\end{figure}
+
+\subsubsubsection{Use case: View Order Detail}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.3.7.3. Manage order. View order detail _ Activity Diagram.png}
+\end{figure}
+
+\subsection{Sequential Diagram}
+\subsubsection{Manage account's Use cases}
+\subsubsubsection{Use case: Sign Up}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.1.1 Sign up.png}
+\end{figure}
+\subsubsubsection{Use case: Log In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.1.2 Log in.png}
+\end{figure}
+\subsubsubsection{Use case: Manage account}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.1.3 Manage account.png}
+\end{figure}
+\subsubsection{View product's Use cases}
+\subsubsubsection{Use case: View Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.2.1 View product.png}
+\end{figure}
+\subsubsubsection{Use case: Search For Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.2.2 Search product.png}
+\end{figure}
+\subsubsubsection{Use case: Choose Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.2.3 Choose product.png}
+\end{figure}
+\subsubsubsection{Use case: Select Product Parameter}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.2.4 Select product parameter.png}
+\end{figure}
+\subsubsubsection{Use case: Add Product To Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.2.5 Add product to cart.png}
+\end{figure}
+\subsubsection{Place order's Use cases}
+\subsubsubsection{Use case: View Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.3.1 View cart.png}
+\end{figure}
+\subsubsubsection{Use case: Update Cart}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.3.2 Update cart.png}
+\end{figure}
+\subsubsubsection{Use case: Confirm Order Placement}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.3.3 Confirm order.png}
+\end{figure}
+\subsubsection{Payment's Use cases}
+\subsubsubsection{Use case: Select Payment Method}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.4.1 Select method.png}
+\end{figure}
+\subsubsubsection{Use case: Confirm Payment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.4.2 Confirm payment.png}
+\end{figure}
+\subsubsubsection{Use case: Cancel Payment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.4.3 Cancel.png}
+\end{figure}
+\subsubsubsection{Use case: View Invoice}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.4.4 View invoice.png}
+\end{figure}
+\subsubsection{Complaint's Use cases}
+
+\subsubsubsection{Use case: File Complaint}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.5.1 Complaint.png}
+\end{figure}
+\subsubsubsection{Use case: Request Return}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.5.2 Return order.png}
+\end{figure}
+
+\subsubsection{Manage product's Use cases}
+\subsubsubsection{Use case: Search Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.6.1 Search product.png}
+\end{figure}
+\subsubsubsection{Use case: Add Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.6.2 Add product.png}
+\end{figure}
+\subsubsubsection{Use case: View Product Detail}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.6.3 View product detail.png}
+\end{figure}
+\subsubsubsection{Use case: Delete Product}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.6.4 Delete.png}
+\end{figure}
+\subsubsubsection{Use case: Edit Product Information}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.6.5 Edit data.png}
+\end{figure}
+\subsubsection{Manage order's Use cases}
+\subsubsubsection{Use case: Search Order}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.7.1 Search order.png}
+\end{figure}
+\subsubsubsection{Use case: View Order List}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.7.2 View order list.png}
+\end{figure}
+\subsubsubsection{Use case: View Order Detail}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.4.7.3 View order detail.png}
+\end{figure}
+\section{Design}
+\subsection{Architecture Diagram}
+\subsubsection{Package Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{4.1.1 .png}
+\end{figure}
+\subsubsection{Class diagram of package model}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{4.1.2.png}
+\end{figure}
+\subsubsubsection{M\_Complaint}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDComplaint & int & public & Unique identifier for the complaint. \\ \hline
+ComplaintTime & date & public & The date and time when the complaint was made. \\ \hline
+IDOrder & string & public & Identifier of the order related to the complaint. \\ \hline
+URLImage & string & public & URL link to the image evidence. \\ \hline
+URLVideo & string & public & URL link to the video evidence. \\ \hline
+ComplaintContent & string & public & The content/details of the complaint. \\ \hline
+Reason & string & public & The reason for the complaint. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{M\_Product}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+ProductName & string & public & The name of the product. \\ \hline
+IDProduct & string & public & Unique identifier for the product. \\ \hline
+StockQuantity & int & public & The quantity of product currently in stock. \\ \hline
+UnitPrice & int & public & The price per unit of the product. \\ \hline
+Description & string & public & Detailed description of the product. \\ \hline
+URLImage & string & public & URL link to the product image. \\ \hline
+ManufactureYear & date & public & The year the product was manufactured. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Review}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDReview & string & public & Unique identifier for the review. \\ \hline
+IDAccount & string & public & Identifier of the account that posted the review. \\ \hline
+IDProduct & string & public & Identifier of the product being reviewed. \\ \hline
+Rating & string & public & The rating given to the product (e.g., stars). \\ \hline
+Comment & string & public & The text comment of the review. \\ \hline
+ReviewTime & date & public & The date when the review was posted. \\ \hline
+URLImage & string & public & URL link to an image attached to the review. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Order}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDOrder & string & public & Unique identifier for the order. \\ \hline
+OrderDate & date & public & The date the order was placed. \\ \hline
+IDAccount & int & public & Identifier of the account placing the order. \\ \hline
+ProductList & array & public & List of products included in the order. \\ \hline
+ProductSpecs & array & public & Specifications of the products in the order. \\ \hline
+TotalPrice & int & public & The total cost of the order. \\ \hline
+Status & boolean & public & The current status of the order (e.g., active/completed). \\ \hline
+Address & string & public & The shipping address for the order. \\ \hline
+Phone & string & public & Contact phone number for the order. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Account}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+LoginName & string & public & The username used for logging in. \\ \hline
+Email & string & public & The email address associated with the account. \\ \hline
+Password & string & public & The password for the account. \\ \hline
+IDAccount & string & public & Unique identifier for the account. \\ \hline
+Address & string & public & The physical address of the account owner. \\ \hline
+Phone & string & public & The phone number of the account owner. \\ \hline
+Status & boolean & public & The active status of the account. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{M\_Cart}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDAccount & string & public & Identifier of the account owning the cart. \\ \hline
+IDCart & string & public & Unique identifier for the shopping cart. \\ \hline
+ProductList & array & public & List of products currently in the cart. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Payment}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDInvoice & string & public & Unique identifier for the payment invoice. \\ \hline
+TotalInvoice & int & public & The total amount to be paid. \\ \hline
+Method & string & public & The payment method used (e.g., Credit Card, COD). \\ \hline
+Status & bool & public & The status of the payment (e.g., paid/unpaid). \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_User (Abstract)}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDInvoice & string & public & Unique identifier for the payment invoice. \\ \hline
+TotalInvoice & int & public & The total amount to be paid. \\ \hline
+Method & string & public & The payment method used (e.g., Credit Card, COD). \\ \hline
+Status & bool & public & The status of the payment (e.g., paid/unpaid). \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Category}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDCategory & string & public & Unique identifier for the product category. \\ \hline
+CategoryName & string & public & The name of the category. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Customer}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDCustomer & string & public & Unique identifier for the customer. \\ \hline
+Name & string & public & Full name of the customer. \\ \hline
+Email & string & public & Email address of the customer. \\ \hline
+Phone & string & public & Phone number of the customer. \\ \hline
+
+\end{longtable}
+\subsubsubsection{M\_Seller}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDSeller & string & public & Unique identifier for the seller. \\ \hline
+SellerName & string & public & Name of the seller or shop. \\ \hline
+
+\end{longtable}
+\subsubsection{Class diagram of package Control}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{4.1.3.png}
+\end{figure}
+\subsubsubsection{C\_Complaint}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewComplaintDetail() & complaintID & ComplaintDetail & public & Views the details of a specific complaint. \\ \hline
+approveComplaint() & complaintID & boolean & public & Approves or accepts a submitted complaint. \\ \hline
+complaintOrder() & orderID, content & boolean & public & Creates a new complaint regarding an order. \\ \hline
+filterComplaint() & criteria & List<Complaint> & public & Filters the list of complaints based on criteria. \\ \hline
+viewComplaintList() & None & List<Complaint> & public & Views the entire list of complaints. \\ \hline
+searchComplaint() & keyword & List<Complaint> & public & Searches for complaints using keywords. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{C\_Product}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewProductDetail() & productID & ProductDetail & public & Views detailed information of a product. \\ \hline
+searchProduct() & keyword & List<Product> & public & Searches for products by name or keyword. \\ \hline
+deleteProduct() & productID & boolean & public & Deletes a product from the system. \\ \hline
+addProduct() & productData & boolean & public & Adds a new product to the system. \\ \hline
+updateProductInfo() & productID, data & boolean & public & Updates information for an existing product. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Review}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+reviewProduct() & reviewData & boolean & public & Submits a review for a product. \\ \hline
+deleteReview() & reviewID & boolean & public & Deletes an existing review. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Payment}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+pay() & paymentInfo & boolean & public & Processes the payment for an order. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Order}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewOrderList() & userID & List<Order> & public & Views the list of orders. \\ \hline
+viewOrder() & orderID & OrderDetail & public & Views details of a specific order. \\ \hline
+cancelOrder() & orderID & boolean & public & Cancels an active order. \\ \hline
+returnOrder() & orderID & boolean & public & Requests a return or refund for an order. \\ \hline
+filterOrder() & criteria & List<Order> & public & Filters orders based on status or date. \\ \hline
+searchOrder() & keyword & List<Order> & public & Searches for a specific order. \\ \hline
+createOrder() & cartData & Order & public & Creates a new order from the cart. \\ \hline
+updateOrder() & orderID, status & boolean & public & Updates the status or details of an order. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Category}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+addCategory() & categoryName & boolean & public & Adds a new product category. \\ \hline
+deleteCategory() & categoryID & boolean & public & Deletes an existing category. \\ \hline
+updateCategory() & categoryID, name & boolean & public & Updates the name or details of a category. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Cart}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateCart() & productID, qty & Cart & public & Updates the quantity of items in the cart. \\ \hline
+addToCart() & productID, qty & boolean & public & Adds a product to the shopping cart. \\ \hline
+viewCart() & userID & Cart & public & Views the current items in the shopping cart. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_Account}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateAccountInfo() & userData & boolean & public & Updates the personal information of the account. \\ \hline
+viewAccountDetails() & accountID & AccountInfo & public & Views detailed information of a specific account. \\ \hline
+lockAccount() & accountID & boolean & public & Locks or bans a user account to prevent access. \\ \hline
+unlockAccount() & accountID & boolean & public & Unlocks or restores access to a user account. \\ \hline
+viewAccountList() & None & List<Account> & public & Views a list of all accounts in the system (Admin). \\ \hline
+searchAccount() & keyword & List<Account> & public & Searches for specific accounts using keywords. \\ \hline
+
+\end{longtable}
+\subsubsubsection{C\_User}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateAccountInfo() & userData & boolean & public & Updates the personal information of the account. \\ \hline
+viewAccountDetails() & accountID & AccountInfo & public & Views detailed information of a specific account. \\ \hline
+lockAccount() & accountID & boolean & public & Locks or bans a user account to prevent access. \\ \hline
+unlockAccount() & accountID & boolean & public & Unlocks or restores access to a user account. \\ \hline
+viewAccountList() & None & List<Account> & public & Views a list of all accounts in the system (Admin). \\ \hline
+searchAccount() & keyword & List<Account> & public & Searches for specific accounts using keywords. \\ \hline
+\end{longtable}
+
+
+\subsubsection{Class diagram of package View}
+\subsubsection{Class diagram of package Control}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{4.1.4.png}
+\end{figure}
+
+\subsubsubsection{V\_Complaint}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDComplaint & int & public & Unique identifier for the complaint view. \\ \hline
+ComplaintTime & date & public & The timestamp displayed for the complaint. \\ \hline
+IDOrder & string & public & The order ID associated with the complaint. \\ \hline
+URLImage & string & public & Link to the image evidence displayed. \\ \hline
+URLVideo & string & public & Link to the video evidence displayed. \\ \hline
+ComplaintContent & string & public & The text content of the complaint. \\ \hline
+Reason & string & public & The reason selected or entered for the complaint. \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewComplaintDetail() & None & UI Display & public & Displays the detailed view of a complaint. \\ \hline
+complaintOrder() & Order Data & UI Display & public & Displays the form to submit a complaint for an order. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Product}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+ProductName & string & public & Name of the product displayed. \\ \hline
+IDProduct & string & public & Unique identifier of the product. \\ \hline
+StockQuantity & int & public & The available stock quantity shown to the user. \\ \hline
+UnitPrice & int & public & The price per unit displayed. \\ \hline
+Description & string & public & The product description text. \\ \hline
+URLImage & string & public & Link to the product image displayed. \\ \hline
+ManufactureYear & date & public & The manufacturing year displayed. \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewProductDetail() & None & UI Display & public & Displays the full details of a selected product. \\ \hline
+selectProductSpecs() & Specs & boolean & public & Allows the user to select product specifications (e.g., size, color). \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Review}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDReview & string & public & Unique identifier for the review. \\ \hline
+IDAccount & string & public & The ID of the account that posted the review. \\ \hline
+IDProduct & string & public & The ID of the product being reviewed. \\ \hline
+Rating & string & public & The rating value (e.g., stars) displayed. \\ \hline
+Comment & string & public & The text comment of the review. \\ \hline
+ReviewTime & date & public & The date the review was posted. \\ \hline
+URLImage & string & public & Link to any image attached to the review. \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+reviewProduct() & Review Data & UI Display & public & Displays the interface for reviewing a product. \\ \hline
+viewReview() & None & UI Display & public & Displays the reviews associated with a product. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Account}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+LoginName & string & public & The username displayed or entered. \\ \hline
+Email & string & public & The email address displayed or entered. \\ \hline
+Password & string & public & The password field (usually masked). \\ \hline
+IDAccount & string & public & Unique identifier for the account. \\ \hline
+Address & string & public & The user's address displayed. \\ \hline
+Phone & string & public & The user's phone number. \\ \hline
+Status & boolean & public & The active status of the account. \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateInformation() & User Data & boolean & public & Handles the UI for updating user information. \\ \hline
+viewAccount() & None & UI Display & public & Displays the user's account profile. \\ \hline
+lockAccount() & AccountID & boolean & public & UI action to lock an account (Admin view). \\ \hline
+unlockAccount() & AccountID & boolean & public & UI action to unlock an account (Admin view). \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Payment}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDInvoice & string & public & Unique identifier for the invoice displayed. \\ \hline
+TotalInvoice & int & public & The total amount to be paid. \\ \hline
+Method & string & public & The selected payment method. \\ \hline
+Status & bool & public & The payment status (e.g., Success, Failed). \\ \hline
+
+\end{longtable}
+
+
+\subsubsubsection{V\_Category}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDCategory & string & public & Unique identifier for the category. \\ \hline
+CategoryName & string & public & The name of the category displayed. \\ \hline
+
+\end{longtable}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+addCategory() & Category Data & boolean & public & Displays the form to add a new category. \\ \hline
+deleteCategory() & CategoryID & boolean & public & UI action to delete a selected category. \\ \hline
+updateCategory() & Category Data & boolean & public & Displays the form to update an existing category. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Order}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDOrder & string & public & Unique identifier for the order. \\ \hline
+OrderDate & date & public & The date the order was placed. \\ \hline
+IDAccount & int & public & The ID of the account associated with the order. \\ \hline
+ProductList & array & public & List of products included in the order. \\ \hline
+ProductSpecs & array & public & Specifications for each product in the order. \\ \hline
+TotalPrice & int & public & The total price of the order. \\ \hline
+Status & boolean & public & Current status of the order. \\ \hline
+Address & string & public & Shipping address for the order. \\ \hline
+Phone & string & public & Contact phone number for the order. \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+viewOrderList() & None & UI Display & public & Displays a list of all orders. \\ \hline
+viewOrder() & OrderID & UI Display & public & Displays the details of a specific order. \\ \hline
+cancelOrder() & OrderID & boolean & public & UI action to cancel an order. \\ \hline
+returnOrder() & OrderID & boolean & public & UI action to initiate a return request. \\ \hline
+filterOrder() & Criteria & UI Display & public & Filters the displayed list of orders. \\ \hline
+searchOrder() & Keyword & UI Display & public & Searches for orders in the view. \\ \hline
+createOrder() & Cart Data & Order & public & Initiates the order creation process from the view. \\ \hline
+updateOrder() & Order Data & boolean & public & UI action to update order details. \\ \hline
+
+\end{longtable}
+\subsubsubsection{V\_User}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDAccount & string & public & Unique identifier for the user. \\ \hline
+CreatedDate & date & public & Date when the user was created. \\ \hline
+UpdatedDate & date & public & Date when the user was last updated. \\ \hline
+Status & boolean & public & Active status of the user. \\ \hline
+Role & string & public & The role of the user (Admin, Customer, etc.). \\ \hline
+
+\end{longtable}
+
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateInformation() & User Data & boolean & public & Handles UI for updating generic user info. \\ \hline
+viewAccount() & None & UI Display & public & Displays the user account view. \\ \hline
+lockAccount() & AccountID & boolean & public & UI action to lock a user. \\ \hline
+unlockAccount() & AccountID & boolean & public & UI action to unlock a user. \\ \hline
+
+\end{longtable}
+
+\subsubsubsection{V\_Cart}
+\begin{longtable}{|L{3.5cm}|C{1.5cm}|C{2.5cm}|L{9.5cm}|}
+\hline
+\textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+IDAccount & string & public & The ID of the cart owner. \\ \hline
+IDCart & string & public & Unique identifier for the cart. \\ \hline
+ProductList & array & public & The list of products currently in the cart view. \\ \hline
+
+\end{longtable}
+\begin{longtable}{|L{4cm}|L{2cm}|L{2.5cm}|C{2.2cm}|L{6cm}|}
+\hline
+\textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
+
+updateCart() & Product & boolean & public & UI action to update quantities in the cart. \\ \hline
+addToCart() & Product & boolean & public & UI action to add an item to the cart. \\ \hline
+viewCart() & None & UI Display & public & Displays the current contents of the shopping cart. \\ \hline
+
+\end{longtable}
+
+\subsection{Component Specification Design}
+\subsection{Data Storage Design}
+\subsubsection{Overview}
+\subsubsection{Detailed Data Storage Design}
+\subsection{User Interface Demo}
+\section{Conclusion and Future work}
+\subsection{Conclusion}
+\subsection{Future work}
+\end{document}
